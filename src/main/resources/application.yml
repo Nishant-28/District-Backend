@@ -1,0 +1,45 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT}
+      password: ${REDIS_PASSWORD}
+      ssl:
+        enabled: ${REDIS_SSL_ENABLED}
+
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    url: ${DB_URL}
+    hikari:
+      connection-timeout: 30000
+      validation-timeout: 5000
+      maximum-pool-size: 10
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+
+  flyway:
+    locations: classpath:db/migration
+    enabled: true
+
+workos:
+  api-key: ${WORKOS_API_KEY}
+  client-id: ${WORKOS_CLIENT_ID}
+  redirect-uri: ${WORKOS_REDIRECT_URI}
+
+server:
+  port: ${SERVER_PORT}
+
+logging:
+  level:
+    root: INFO
+    com.zaxxer.hikari: DEBUG            # optional: helps you see connection attempts
+    org.hibernate.SQL: DEBUG            # optional: see SQL
